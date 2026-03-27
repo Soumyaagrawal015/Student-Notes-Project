@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>📝 My Notes</h1>
+
+    <div class="container">
+        <a href="/add">➕ Add Note</a>
+
+        {% for note in notes %}
+            <div class="note">
+                <span>{{ note }}</span>
+                <a class="delete-btn" href="/delete/{{ loop.index0 }}">❌</a>
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
